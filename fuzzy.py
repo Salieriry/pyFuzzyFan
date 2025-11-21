@@ -45,6 +45,10 @@ temp_mq = tramf (x_temperatura, [85, 90, 100, 100])
 carga_b = tramf(x_carga, [0, 0, 30, 50])
 carga_m = trimf(x_carga, [30, 50, 70])
 carga_al = tramf(x_carga, [50, 70, 100, 100])
+
+fan_s = tramf(x_carga, [0, 0, 40, 70])
+fan_n = trimf(x_fan, [40, 70, 100])
+fan_t = tramf(x_fan, [70, 100, 100, 100])
     
     
     
