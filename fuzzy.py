@@ -30,6 +30,20 @@ def tramf (x, abcd):
     y[mask3] = (d - x[mask3]) / d - c if d != c else 1
     
     return y
+
+x_temperatura = np.arange(0, 100.1, 0.1)
+x_carga = np.arange(0, 100.1, 0.1)
+x_fan = np.arange(0, 100.1, 0.1)
+
+# variáveis da linguagem
+temp_mf = tramf (x_temperatura, [0, 0, 25, 40])
+temp_f = trimf (x_temperatura, [25, 40, 55])
+temp_a = trimf (x_temperatura, [45, 60, 75])
+temp_q = trimf (x_temperatura, [65, 77.5, 90])
+temp_mq = tramf (x_temperatura, [85, 90, 100, 100])
+
+
+    
     
     
     
