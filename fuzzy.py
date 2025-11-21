@@ -42,7 +42,9 @@ temp_a = trimf (x_temperatura, [45, 60, 75])
 temp_q = trimf (x_temperatura, [65, 77.5, 90])
 temp_mq = tramf (x_temperatura, [85, 90, 100, 100])
 
-
+carga_b = tramf(x_carga, [0, 0, 30, 50])
+carga_m = trimf(x_carga, [30, 50, 70])
+carga_al = tramf(x_carga, [50, 70, 100, 100])
     
     
     
