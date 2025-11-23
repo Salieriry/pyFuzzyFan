@@ -6,26 +6,31 @@ def trimf (x, abc):
     
     y = np.zeros_like(x, dtype=float)
     
+    # parte crescente
     mask1 = (x >= a) & (x <= b)    
     y[mask1] = (x[mask1] - a) / (b - a) if b != a else 1
     
+    # parte decrescente
     mask2 = (x > b) & (x <= c)
     y[mask2] = (c - x[mask2]) / (c - b) if c != b else 1
     
     return y
 
 def tramf (x, abcd):
-    """Função Trapezoidal: a= inicio, b= subida, c= platô, d= fim"""
+    """Função Trapezoidal: a= início, b = início do topo, c = fim do topo, d = fim"""
     a, b, c, d = abcd
     
     y = np.zeros_like(x, dtype=float)
     
+    # parte crescente
     mask1 = (x >= a) & (x <= b)
     y[mask1] = (x[mask1] - a) / (b - a) if a != b else 1
     
+    # parte do topo
     mask2 = (x > b) & (x <= c)
     y[mask2] = 1.0
     
+    # parte decrescente
     mask3 = (x > c) & (x < d)
     y[mask3] = (d - x[mask3]) / (d - c) if d != c else 1
     
@@ -52,6 +57,7 @@ fan_t = tramf(x_fan, [70, 100, 100, 100]) # turbo (T)
 
 def calcular_fuzzy(in_temp, in_load):
     
+    # níveis de pertinência das entradas
     t_level_mf = np.interp(in_temp, x_temperatura, temp_mf)
     t_level_f = np.interp(in_temp, x_temperatura, temp_f)
     t_level_a = np.interp(in_temp, x_temperatura, temp_a)
@@ -62,6 +68,7 @@ def calcular_fuzzy(in_temp, in_load):
     c_level_m = np.interp(in_load, x_carga, carga_m)
     c_level_al = np.interp(in_load, x_carga, carga_al)
     
+    # regras de inferência
     ativacoes_s = []
     ativacoes_n = []
     ativacoes_t = []
@@ -90,6 +97,7 @@ def calcular_fuzzy(in_temp, in_load):
     ativacoes_t.append(np.minimum(t_level_mq, c_level_m))
     ativacoes_t.append(np.minimum(t_level_mq, c_level_al))
     
+    # agregação e defuzzificação
     corte_s = np.max(ativacoes_s) if ativacoes_s else 0
     corte_n = np.max(ativacoes_n) if ativacoes_n else 0
     corte_t = np.max(ativacoes_t) if ativacoes_t else 0
@@ -100,9 +108,11 @@ def calcular_fuzzy(in_temp, in_load):
     
     agregacao = np.maximum(fan_s_ativado, np.maximum(fan_n_ativado, fan_t_ativado))
     
+    # centro de gravidade
     numerador = np.sum(x_fan*agregacao)
     denominador = np.sum(agregacao)
     
+    # evitar divisão por zero
     if denominador == 0:
         resultado = 0
     else:
