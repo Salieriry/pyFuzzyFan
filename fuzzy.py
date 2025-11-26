@@ -7,12 +7,12 @@ def trimf (x, abc):
     y = np.zeros_like(x, dtype=float)
     
     # parte crescente
-    mask1 = (x >= a) & (x <= b)    
-    y[mask1] = (x[mask1] - a) / (b - a) if b != a else 1
+    mask1 = (x >= a) & (x <= b)   
+    y[mask1] = (x[mask1] - a) / (b - a) if b != a else 1 # equação (x-a)/(b-a)
     
     # parte decrescente
     mask2 = (x > b) & (x <= c)
-    y[mask2] = (c - x[mask2]) / (c - b) if c != b else 1
+    y[mask2] = (c - x[mask2]) / (c - b) if c != b else 1 # equação (c-x)/(c-b)
     
     return y
 
@@ -23,16 +23,16 @@ def tramf (x, abcd):
     y = np.zeros_like(x, dtype=float)
     
     # parte crescente
-    mask1 = (x >= a) & (x <= b)
-    y[mask1] = (x[mask1] - a) / (b - a) if a != b else 1
+    mask1 = (x >= a) & (x <= b) 
+    y[mask1] = (x[mask1] - a) / (b - a) if a != b else 1 # equação (x-a)/(b-a)
     
     # parte do topo
-    mask2 = (x > b) & (x <= c)
+    mask2 = (x > b) & (x <= c) 
     y[mask2] = 1.0
     
     # parte decrescente
     mask3 = (x > c) & (x < d)
-    y[mask3] = (d - x[mask3]) / (d - c) if d != c else 1
+    y[mask3] = (d - x[mask3]) / (d - c) if d != c else 1 # equação (d-x)/(d-c)
     
     return y
 
